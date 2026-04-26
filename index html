@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Birthday Special 🎂</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial;
+  background:linear-gradient(120deg,#ff9a9e,#fad0c4);
+  text-align:center;
+}
+
+/* screens */
+.box{
+  display:none;
+  background:white;
+  padding:30px;
+  border-radius:12px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.active{
+  display:block;
+}
+
+input{
+  padding:10px;
+  width:220px;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  cursor:pointer;
+  border-radius:50px;
+}
+
+/* beautiful button */
+.cool-btn{
+  margin-top:15px;
+  font-size:18px;
+  color:white;
+  background:linear-gradient(45deg,#ff4d6d,#ffb3c1,#ff4d6d);
+  background-size:300% 300%;
+  animation:move 4s infinite;
+  box-shadow:0 0 15px rgba(255,77,109,0.6);
+  transition:0.3s;
+}
+
+.cool-btn:hover{
+  transform:scale(1.1);
+}
+
+/* gradient animation */
+@keyframes move{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+#timer{
+  font-size:30px;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div id="login" class="box active">
+  <h2>🔐 Enter Password</h2>
+  <input type="password" id="pass" placeholder="Enter password">
+  <br>
+  <button onclick="check()" class="cool-btn">Open</button>
+</div>
+
+<!-- BIRTHDAY -->
+<div id="birthday" class="box">
+  <h1>🎂 Birthday Special 🎉</h1>
+  <p>Click below to continue</p>
+
+  <a href="https://adityaraut1007-droid.github.io/BABYY/" target="_blank" style="text-decoration:none;">
+    <button class="cool-btn">🎉 Open Birthday Site</button>
+  </a>
+
+  <br><br>
+  <button onclick="startTimer()" class="cool-btn">Next Step ⏳</button>
+
+  <div id="timer"></div>
+</div>
+
+<!-- ROBOT -->
+<div id="robot" class="box">
+  <h2>🤖 I’m not a robot</h2>
+  <p>Verify to continue</p>
+  <button onclick="goFinal()" class="cool-btn">Verify</button>
+</div>
+
+<script>
+
+function show(id){
+  document.querySelectorAll(".box").forEach(b=>b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+/* PASSWORD */
+function check(){
+  let p = document.getElementById("pass").value;
+
+  if(p === "ADI@10072009"){
+    show("birthday");
+  }else{
+    alert("Wrong Password ❌");
+  }
+}
+
+/* TIMER */
+function startTimer(){
+  let time = 5;
+  document.getElementById("timer").innerHTML = "⏳ " + time;
+
+  let x = setInterval(function(){
+    time--;
+    document.getElementById("timer").innerHTML = "⏳ " + time;
+
+    if(time <= 0){
+      clearInterval(x);
+      show("robot");
+    }
+  },1000);
+}
+
+/* FINAL */
+function goFinal(){
+  window.location.href = "https://google.com";
+}
+
+</script>
+
+</body>
+</html>
